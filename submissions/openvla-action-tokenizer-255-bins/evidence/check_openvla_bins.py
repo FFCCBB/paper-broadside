@@ -1,12 +1,18 @@
 """OpenVLA action tokenizer: minimal-sample check.
 
 Loads the ORIGINAL prismatic/vla/action_tokenizer.py from the pinned commit and runs
-its ActionTokenizer class unchanged. Only `transformers.PreTrainedTokenizerBase`
+its ActionTokenizer class unchanged. The file is NOT redistributed with this evidence;
+download it yourself and the script verifies its digest:
+https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/prismatic/vla/action_tokenizer.py
+Usage: py -3.12 check_openvla_bins.py <path/to/action_tokenizer.py>
+
+Only `transformers.PreTrainedTokenizerBase`
 (used solely as a type annotation) and the Llama tokenizer are replaced by stubs,
 because the numeric logic depends only on vocab_size / decode / vocab.
 Normalization (data_utils.py, TensorFlow) is NOT executed here; it is re-derived
 independently with numpy from the formula at lines 76-98 of that file.
 """
+import hashlib
 import importlib.util
 import sys
 import types
@@ -14,6 +20,11 @@ import types
 import numpy as np
 
 SRC = sys.argv[1]  # path to the original action_tokenizer.py
+EXPECTED_SHA256 = "fdc98fcbf5b0926ef2181db71946d23ffbfa052cf8443dc933d52c42a191352c"
+with open(SRC, "rb") as _f:
+    actual_sha256 = hashlib.sha256(_f.read()).hexdigest()
+print(f"file: {SRC}")
+print(f"sha256: {actual_sha256}  {'MATCH' if actual_sha256 == EXPECTED_SHA256 else 'MISMATCH vs pinned'}")
 
 # --- stubs so the original file can be imported byte-for-byte ---
 stub = types.ModuleType("transformers")
