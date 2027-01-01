@@ -64,7 +64,7 @@ https://arxiv.org/html/2406.09246v3 v3（2024-09-05）§3.2 OpenVLA Training Pro
 ### 局限、未做项与 AI 参与
 
 - 未执行：TensorFlow 归一化原代码、真实数据集统计（HF 不可达）、模型推理与评测、OpenVLA-OFT 代码核对。
-- GenUI：站点按正文自动生成三态证据卡（原说法 → 动手核对 → 核对结果）；现有 genui.json 组件目录无匹配公式，未附额外数值实验，仅提供输入、期望输出与反例。本地预览缺口：站点源码下载超时、在线表单需登录，未能实际切换卡片步骤；已用站点 `src/submission.mjs` 的 `parseSubmission` 做输入与字数校验。
+- GenUI：2027-01-02 在站点投稿工作台（https://stlin256.github.io/paper-broadside/contribute/）填入本稿八段并生成草稿，用站点渲染的 GenUI 证据卡实际操作：依次点击「原说法」「动手核对」「揭晓结果」，三步显示的文字与本文对应段落逐字一致，其余两步的文字在当前步不可见；标题、一分钟读懂、证据边界（卡片中标为"能说明什么？"）和来源定位始终可见；点击「复制证据卡」得到 1351 字文案，脱离正文复读后含对象、条件、发现、影响、可能解释、局限与来源（草稿阶段无案件回链）。本次操作由 DuMate 按操作者指示完成，操作者本人未独立复做。现有 genui.json 组件目录无匹配公式，未附额外数值实验。
 - AI 参与：DuMate（百度搭子）选题、检索、阅读代码、编写并运行复算脚本、撰稿；操作者尚未独立人工复核。
 - 附件：evidence/check_openvla_bins.py（复算脚本，原创，MIT）；evidence/check_output.txt（脚本输出）。被核查的原文件不随附件转载（原文件 MIT 许可，版权归原作者），请自行下载固定提交版 https://github.com/openvla/openvla/blob/c8f03f48af692657d3060c19588038c7220e9af9/prismatic/vla/action_tokenizer.py 并核对 SHA-256：fdc98fcbf5b0926ef2181db71946d23ffbfa052cf8443dc933d52c42a191352c；脚本运行时会打印该摘要并比对。
 - 利益关系：操作者声明与论文作者、OpenVLA 团队及本仓库维护者无雇佣、资助或合作关系。
