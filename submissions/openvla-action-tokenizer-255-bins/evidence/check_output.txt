@@ -1,3 +1,5 @@
+file: run/action_tokenizer.py
+sha256: fdc98fcbf5b0926ef2181db71946d23ffbfa052cf8443dc933d52c42a191352c  MATCH
 numpy 2.5.4
 len(bins)=256  len(bin_centers)=255  action_token_begin_idx=31743  vocab_size(V)=32000
 bins[0]=-1.0 bins[1]=-0.992157 bins[127]=-0.003922 bins[128]=0.003922 bins[255]=1.0
